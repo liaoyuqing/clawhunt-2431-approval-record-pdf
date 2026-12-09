@@ -14,7 +14,7 @@ tests/test_ac3_version.py::test_ac3_same_snapshot_is_idempotent PASSED   [ 60%]
 tests/test_ac3_version.py::test_ac3_render_failure_keeps_old_row_active PASSED [ 80%]
 tests/test_ac3_version.py::test_ac3_concurrent_different_snapshots_pg PASSED [100%]
 
-============================= 5 passed in 17.18s ==============================
+============================= 5 passed in 20.42s ==============================
 
 # ---- machine-readable measured cases (this run) ----
 {"case": "regenerate", "runs": 2, "rows": 2, "valid": 1, "versions": "1,2", "old_row_superseded": true, "new_row_active": true}

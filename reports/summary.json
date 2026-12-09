@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:23:47+00:00",
+  "generated_at": "2026-12-09T04:07:39+00:00",
   "backend": "sqlite",
   "python_version": "3.11.9",
   "acs": {
@@ -51,7 +51,7 @@
     },
     "ac2-pdf": {
       "exit_code": 0,
-      "passed": 8,
+      "passed": 9,
       "failed": 0,
       "skipped": 0,
       "log": "reports/ac2-pdf.log",
@@ -82,6 +82,13 @@
           "case": "empty_comment",
           "fallback": "（未填写）",
           "none_absent": true
+        },
+        {
+          "case": "sample_reproducible",
+          "gen_equal": true,
+          "sha_match": true,
+          "sha256": "44cc69bf647cc291c85f5ce3267ca6690adaba2618a91e9123936ed929a26f45",
+          "size_bytes": 5121
         }
       ]
     },
@@ -178,14 +185,14 @@
     }
   },
   "totals": {
-    "passed": 25,
+    "passed": 26,
     "failed": 0,
     "skipped": 1,
     "exit_code": 0
   },
   "sample_pdf": {
     "path": "samples/approval_record_sample.pdf",
-    "size_bytes": 5124,
-    "sha256": "6f1c08f0e1e95f3a58f39c38958b2a4e3d3a936ce44c4348c9194d5ef1d867d4"
+    "size_bytes": 5121,
+    "sha256": "44cc69bf647cc291c85f5ce3267ca6690adaba2618a91e9123936ed929a26f45"
   }
 }

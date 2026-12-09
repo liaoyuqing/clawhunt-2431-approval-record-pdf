@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 from datetime import datetime, timezone
 
@@ -22,7 +23,6 @@ from sales.approval_record import (
 )
 from render.template_stub import render_approval_record_pdf
 from tests._evidence import record
-from tests.fixtures import internal_ip
 from tests.fixtures import internal_ip
 
 
@@ -159,3 +159,30 @@ def test_ac2_cross_midnight_shanghai_timezone():
               datetime(2026, 3, 5, 17, 30, 0, tzinfo=timezone.utc), internal_ip(21))]
     doc = build_approval_record_doc(_quote(), _lines(), steps)
     assert doc.approval_steps[0].acted_at == "2026-03-06 01:30:00"
+
+def test_ac2_sample_pdf_reproducible():
+    """同一 ApprovalRecordDoc 重复渲染逐字节相同，且仓库里的样例文件正是该字节。
+
+    可复现性来自两处：渲染器 SimpleDocTemplate(invariant=1) 关掉 reportlab 自身随当前
+    时间变化的 /CreationDate、/ModDate 与文档 ID；样例脚本给 build_approval_record_doc
+    传入固定 generated_at，使页面上的「生成时间」不再漂移。
+    """
+    from scripts.generate_sample_pdf import OUT, build_doc as build_sample_doc
+
+    first = render_approval_record_pdf(build_sample_doc())
+    second = render_approval_record_pdf(build_sample_doc())
+    sha = hashlib.sha256(first).hexdigest()
+
+    with open(OUT, "rb") as fh:
+        on_disk = fh.read()
+
+    record(
+        "sample_reproducible",
+        gen_equal=first == second,
+        sha_match=hashlib.sha256(on_disk).hexdigest() == sha,
+        sha256=sha,
+        size_bytes=len(first),
+    )
+
+    assert first == second, "同一 doc 两次渲染字节不同"
+    assert on_disk == first, "仓库内样例 PDF 与当前渲染结果不一致（请重跑生成脚本）"

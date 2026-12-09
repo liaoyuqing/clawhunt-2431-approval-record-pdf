@@ -16,7 +16,7 @@ tests/test_ac4_integrity.py::test_ac4_no_permission_404_and_zero_object_reads PA
 tests/test_ac4_integrity.py::test_ac4_superseded_still_downloadable_by_owner PASSED [ 85%]
 tests/test_ac4_integrity.py::test_ac4_supervisor_and_venue_manager_can_access PASSED [100%]
 
-============================== 7 passed in 1.50s ==============================
+============================== 7 passed in 3.93s ==============================
 
 # ---- machine-readable measured cases (this run) ----
 {"case": "untampered_download", "tampered": false, "http": 200, "code": "OK", "alerts": 0, "presign": 1, "gets": 1}

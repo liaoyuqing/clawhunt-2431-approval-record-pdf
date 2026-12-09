@@ -68,6 +68,8 @@ def render_approval_record_pdf(doc: ApprovalRecordDoc) -> bytes:
 
     title_style, h2, body, cell = _styles()
     buf = io.BytesIO()
+    # invariant=1：让 reportlab 不写入随当前时间变化的 /CreationDate、/ModDate 与文档 ID，
+    # 同一 ApprovalRecordDoc 重复渲染得到逐字节相同的 PDF（AC2「样例字节可复现」依赖此点）。
     pdf = SimpleDocTemplate(
         buf,
         pagesize=A4,
@@ -77,6 +79,7 @@ def render_approval_record_pdf(doc: ApprovalRecordDoc) -> bytes:
         bottomMargin=16 * mm,
         title="报价审批记录",
         author="会员空间平台",
+        invariant=1,
     )
     story = []
     story.append(Paragraph(doc.title, title_style))

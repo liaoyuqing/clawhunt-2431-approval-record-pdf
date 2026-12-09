@@ -40,7 +40,7 @@ python -m alembic upgrade head
 python -m pytest -q
 ```
 
-预期输出：`25 passed, 1 skipped`（跳过的是仅 PG 可跑的并发行级锁用例）。
+预期输出：`26 passed, 1 skipped`（跳过的是仅 PG 可跑的并发行级锁用例）。
 要在 PostgreSQL 16 上跑（含并发用例）：
 
 ```
@@ -48,7 +48,7 @@ export SALES_TEST_PG_URL='postgresql+psycopg://<user>:<password>@<host>:<port>/<
 python -m pytest -q
 ```
 
-预期输出：`26 passed`（PG 后端每个用例建独立 schema，用完 DROP）。
+预期输出：`27 passed`（PG 后端每个用例建独立 schema，用完 DROP）。
 
 ## 一键产出证据
 
@@ -68,6 +68,10 @@ python scripts/generate_sample_pdf.py
 
 生成 `samples/approval_record_sample.pdf`（企业名/姓名/内网 IP 全部虚构），含：基本信息、
 报价明细、审批链每步（角色/姓名/动作/意见/时间/操作 IP）、被跳过步骤。
+
+样例字节可复现：渲染器用 `SimpleDocTemplate(..., invariant=1)` 关掉 reportlab 自带的时间戳与
+文档 ID，样例脚本给组装传入固定 `generated_at`，因此同一输入重复生成得到同一 SHA-256
+（`tests/test_ac2_pdf.py::test_ac2_sample_pdf_reproducible` 断言两次渲染字节相等且等于仓库内文件）。
 
 ## 对接点与 mock 说明（如实）
 

@@ -5,10 +5,9 @@
 """
 from __future__ import annotations
 
-import io
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -27,6 +26,10 @@ def _ip(host: int) -> str:
     return "10.20.30." + str(host)
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "samples", "approval_record_sample.pdf")
+
+# 固定生成时间：页面上的「生成时间」也是字节的一部分，取当前时间会让两次渲染不同。
+# 渲染器另用 invariant=1 关掉 reportlab 自身的时间戳与文档 ID，两者合起来保证样例字节可复现。
+FIXED_GENERATED_AT = datetime(2026, 3, 5, 17, 0, 0, tzinfo=timezone(timedelta(hours=8)))
 
 
 def build_doc() -> object:
@@ -54,7 +57,7 @@ def build_doc() -> object:
                   datetime(2026, 3, 5, 9, 10, 0, tzinfo=timezone.utc), _ip(41),
                   skipped=True, skip_reason="金额低于财务复核阈值，自动跳过"),
     ]
-    return build_approval_record_doc(quote, lines, steps)
+    return build_approval_record_doc(quote, lines, steps, generated_at=FIXED_GENERATED_AT)
 
 
 def main() -> int:

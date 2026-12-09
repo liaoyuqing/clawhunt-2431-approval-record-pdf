@@ -16,7 +16,7 @@ tests/test_ac3_version.py::test_ac3_concurrent_different_snapshots_pg SKIPPED [1
 
 =========================== short test summary info ===========================
 SKIPPED [1] tests\test_ac3_version.py:115: 并发行级锁用例需要 PostgreSQL；SQLite 无 FOR UPDATE，跳过
-======================== 4 passed, 1 skipped in 0.90s =========================
+======================== 4 passed, 1 skipped in 2.10s =========================
 
 # ---- machine-readable measured cases (this run) ----
 {"case": "regenerate", "runs": 2, "rows": 2, "valid": 1, "versions": "1,2", "old_row_superseded": true, "new_row_active": true}
