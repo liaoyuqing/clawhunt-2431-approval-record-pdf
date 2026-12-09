@@ -20,6 +20,18 @@ def _pg_url() -> str | None:
     return os.environ.get("SALES_TEST_PG_URL") or None
 
 
+@pytest.fixture(autouse=True)
+def dev_actor_env(monkeypatch):
+    """测试期统一开启 dev 身份桩（生产路径由 request.state.actor 注入，见 sales/api.py）。
+
+    用 monkeypatch 设置，用例结束后自动恢复；需要验证「关闭 dev 桩」的用例可自行
+    `monkeypatch.delenv("SALES_DEV_ACTOR")`。
+    """
+
+    monkeypatch.setenv("SALES_DEV_ACTOR", "1")
+    yield
+
+
 @pytest.fixture()
 def engine():
     """每个用例一个干净的数据库：PG 用独立 schema，SQLite 用独立临时文件。"""

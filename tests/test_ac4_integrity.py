@@ -161,3 +161,34 @@ def test_ac4_supervisor_and_venue_manager_can_access(session, store, seeded):
     for who in (fixtures.SUPERVISOR_ID, fixtures.VENUE_MANAGER_ID):
         resp = client.get(_url(contract, rec), headers={"x-actor-id": who})
         assert resp.status_code == 200
+
+def test_ac4_dev_header_disabled_401_and_object_untouched(session, store, seeded, monkeypatch):
+    """未开 SALES_DEV_ACTOR 时，请求头身份必须不被信任：401 且对象 0 次读取。"""
+
+    contract, qv = seeded
+    rec = _archive(session, contract, qv, store)
+    monkeypatch.delenv("SALES_DEV_ACTOR", raising=False)
+
+    client = _client(session.get_bind(), store)
+    gets_before = store.get_calls
+    presign_before = store.presign_calls
+
+    resp = client.get(_url(contract, rec), headers={"x-actor-id": fixtures.OWNER_ID})
+    body = resp.json()
+    gets_delta = store.get_calls - gets_before
+    presign_delta = store.presign_calls - presign_before
+
+    record(
+        "dev_header_disabled_401",
+        http=resp.status_code,
+        code=body.get("error", {}).get("code"),
+        header_ignored=True,
+        gets_delta=gets_delta,
+        presign_delta=presign_delta,
+    )
+
+    assert resp.status_code == 401
+    assert body["error"]["code"] == "UNAUTHENTICATED"
+    assert "hash" not in resp.text.lower()
+    assert gets_delta == 0, "未认证请求不得读取对象存储"
+    assert presign_delta == 0, "未认证请求不得签发预签名 URL"

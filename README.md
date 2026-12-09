@@ -81,8 +81,11 @@ python scripts/generate_sample_pdf.py
   `tamper()`/`delete()` 注入篡改与丢失），生产用 `S3ObjectStore`（boto3，预签名有效期 300 秒）。
 - **DB**：测试默认 SQLite（`BEGIN IMMEDIATE` 提供等价写锁），PG16 用真实 `SELECT ... FOR UPDATE` 行锁；
   两后端用同一条部分唯一索引 DDL 表达「同一合同同一 type 只允许一条有效附件」。
-- **鉴权来源**：真实环境从上游 IAM 取访问者身份；本仓用 `x-actor-id` 请求头注入 `Actor` 便于测试，
-  可见范围只由「合同负责人 / 其主管 / 会所负责人」三者决定，越权一律 404 且不读对象。
+- **鉴权来源**：生产由上游 IAM 网关校验令牌签名后把已验签身份注入 `request.state.actor`，
+  服务只信任该对象，缺失即 401 `UNAUTHENTICATED`，**不会**回退去读客户端可控的请求头。
+  仅当环境变量 `SALES_DEV_ACTOR=1`（本地/测试）时才启用 `x-actor-id`/`x-actor-name` 请求头桩，
+  这是 dev-only 开关，生产不设即关闭。可见范围只由「合同负责人 / 其主管 / 会所负责人」三者决定，
+  越权一律 404 且不读对象。
 - **报价/审批链来源**：真实环境由 S3-SALES / S2-CRM 提供；本仓用 `sales_*` 镜像表承载，
   `load_quote_bundle` 换成上游接口调用即可，归档逻辑不变。
 
@@ -91,4 +94,6 @@ python scripts/generate_sample_pdf.py
 `GET /api/sales/contracts/{cid}/attachments/{aid}/download`，顺序固定：
 鉴权 → 查附件 → 流式读对象重算 SHA-256 → 比对 → 签 300 秒预签名 URL。
 不一致返回 `500 ATTACHMENT_INTEGRITY_FAILED` 并写一条 `security_alert`，响应体不回显哈希与对象键；
-对象丢失返回 `502 ATTACHMENT_OBJECT_MISSING`；无权限/不存在返回 404。
+对象丢失返回 `502 ATTACHMENT_OBJECT_MISSING`；无权限/不存在返回 404；未通过身份认证（生产路径
+缺少已验签身份，或 dev 桩未开启却只带请求头）返回 `401 UNAUTHENTICATED`，且此时不建数据库会话、
+不读对象、不签 URL。

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:07:39+00:00",
+  "generated_at": "2026-12-09T04:37:25+00:00",
   "backend": "sqlite",
   "python_version": "3.11.9",
   "acs": {
@@ -133,7 +133,7 @@
     },
     "ac4-integrity": {
       "exit_code": 0,
-      "passed": 7,
+      "passed": 8,
       "failed": 0,
       "skipped": 0,
       "log": "reports/ac4-integrity.log",
@@ -180,12 +180,20 @@
           "code": "CONTRACT_NOT_FOUND",
           "gets_delta": 0,
           "presign": 0
+        },
+        {
+          "case": "dev_header_disabled_401",
+          "http": 401,
+          "code": "UNAUTHENTICATED",
+          "header_ignored": true,
+          "gets_delta": 0,
+          "presign_delta": 0
         }
       ]
     }
   },
   "totals": {
-    "passed": 26,
+    "passed": 27,
     "failed": 0,
     "skipped": 1,
     "exit_code": 0

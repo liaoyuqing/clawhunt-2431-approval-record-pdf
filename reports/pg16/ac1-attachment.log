@@ -15,7 +15,7 @@ tests/test_ac1_attachment.py::test_ac1_unknown_quote_version_is_404 PASSED [ 66%
 tests/test_ac1_attachment.py::test_ac1_existing_contract_pdf_does_not_affect_count PASSED [ 83%]
 tests/test_ac1_attachment.py::test_ac1_internal_not_in_signing_package PASSED [100%]
 
-============================= 6 passed in 18.37s ==============================
+============================= 6 passed in 18.09s ==============================
 
 # ---- machine-readable measured cases (this run) ----
 {"case": "one_internal", "tier": "supervisor", "rows": 1, "version": 1, "visibility": "internal", "in_signing": false}

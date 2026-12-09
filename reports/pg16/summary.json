@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:08:06+00:00",
+  "generated_at": "2026-12-09T04:40:25+00:00",
   "backend": "postgresql16",
   "python_version": "3.11.9",
   "acs": {
@@ -141,7 +141,7 @@
     },
     "ac4-integrity": {
       "exit_code": 0,
-      "passed": 7,
+      "passed": 8,
       "failed": 0,
       "skipped": 0,
       "log": "pg16/ac4-integrity.log",
@@ -188,12 +188,20 @@
           "code": "CONTRACT_NOT_FOUND",
           "gets_delta": 0,
           "presign": 0
+        },
+        {
+          "case": "dev_header_disabled_401",
+          "http": 401,
+          "code": "UNAUTHENTICATED",
+          "header_ignored": true,
+          "gets_delta": 0,
+          "presign_delta": 0
         }
       ]
     }
   },
   "totals": {
-    "passed": 27,
+    "passed": 28,
     "failed": 0,
     "skipped": 0,
     "exit_code": 0

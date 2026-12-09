@@ -18,7 +18,7 @@ tests/test_ac2_pdf.py::test_ac2_same_approver_twice_both_rows PASSED     [ 77%]
 tests/test_ac2_pdf.py::test_ac2_cross_midnight_shanghai_timezone PASSED  [ 88%]
 tests/test_ac2_pdf.py::test_ac2_sample_pdf_reproducible PASSED           [100%]
 
-============================== 9 passed in 0.63s ==============================
+============================== 9 passed in 1.90s ==============================
 
 # ---- machine-readable measured cases (this run) ----
 {"case": "every_step", "steps": 3, "skipped": 0, "text_hits": 3, "sha_match": true}
