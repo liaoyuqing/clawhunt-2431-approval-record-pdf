@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-12-09T03:24:15+00:00",
+  "backend": "postgresql16",
+  "python_version": "3.11.9",
+  "acs": {
+    "ac1-attachment": {
+      "exit_code": 0,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "pg16/ac1-attachment.log",
+      "cases": [
+        {
+          "case": "one_internal",
+          "tier": "supervisor",
+          "rows": 1,
+          "version": 1,
+          "visibility": "internal",
+          "in_signing": false
+        },
+        {
+          "case": "rep_tier",
+          "tier": "rep",
+          "rows": 1,
+          "version": 1,
+          "visibility": "internal",
+          "note_present": true
+        },
+        {
+          "case": "missing_chain_422",
+          "tier": "supervisor",
+          "rows": 0,
+          "code": "APPROVAL_CHAIN_MISSING"
+        },
+        {
+          "case": "unknown_quote_404",
+          "code": "QUOTE_VERSION_NOT_FOUND",
+          "http": 404
+        },
+        {
+          "case": "contract_pdf_ignored",
+          "rows": 1,
+          "other_type_count": 1
+        },
+        {
+          "case": "signing_excludes_internal",
+          "in_signing": false,
+          "in_internal": true
+        }
+      ]
+    },
+    "ac2-pdf": {
+      "exit_code": 0,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "log": "pg16/ac2-pdf.log",
+      "cases": [
+        {
+          "case": "every_step",
+          "steps": 3,
+          "skipped": 0,
+          "text_hits": 3,
+          "sha_match": true
+        },
+        {
+          "case": "sha256_present",
+          "sha_len": 64,
+          "in_text": true
+        },
+        {
+          "case": "skipped_section",
+          "skipped": 1,
+          "reason_present": true
+        },
+        {
+          "case": "long_comment",
+          "length": 240,
+          "truncated": false
+        },
+        {
+          "case": "empty_comment",
+          "fallback": "（未填写）",
+          "none_absent": true
+        }
+      ]
+    },
+    "ac3-version": {
+      "exit_code": 0,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "log": "pg16/ac3-version.log",
+      "cases": [
+        {
+          "case": "regenerate",
+          "runs": 2,
+          "rows": 2,
+          "valid": 1,
+          "versions": "1,2",
+          "old_row_superseded": true,
+          "new_row_active": true
+        },
+        {
+          "case": "third_generation",
+          "runs": 3,
+          "rows": 3,
+          "valid": 1,
+          "versions": "1,2,3",
+          "superseded": 2
+        },
+        {
+          "case": "idempotent_same_snapshot",
+          "runs": 2,
+          "rows": 1,
+          "created": false
+        },
+        {
+          "case": "render_failure_keeps_old",
+          "runs": 2,
+          "rows": 1,
+          "valid": 1,
+          "old_row_superseded": false
+        },
+        {
+          "case": "concurrent_two_conns",
+          "runs": 2,
+          "rows": 2,
+          "valid": 1,
+          "versions": "1,2",
+          "errors": 0
+        }
+      ]
+    },
+    "ac4-integrity": {
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "pg16/ac4-integrity.log",
+      "cases": [
+        {
+          "case": "untampered_download",
+          "tampered": false,
+          "http": 200,
+          "code": "OK",
+          "alerts": 0,
+          "presign": 1,
+          "gets": 1
+        },
+        {
+          "case": "tamper_one_byte",
+          "tampered": true,
+          "http": 500,
+          "code": "ATTACHMENT_INTEGRITY_FAILED",
+          "alerts": 1,
+          "presign": 0,
+          "gets": 1
+        },
+        {
+          "case": "tamper_three_requests",
+          "tampered": true,
+          "http": 500,
+          "code": "ATTACHMENT_INTEGRITY_FAILED",
+          "alerts": 3,
+          "presign": 0,
+          "gets": 3
+        },
+        {
+          "case": "object_missing",
+          "tampered": false,
+          "http": 502,
+          "code": "ATTACHMENT_OBJECT_MISSING",
+          "alerts": 1,
+          "presign": 0,
+          "gets": 1
+        },
+        {
+          "case": "no_permission",
+          "http": 404,
+          "code": "CONTRACT_NOT_FOUND",
+          "gets_delta": 0,
+          "presign": 0
+        }
+      ]
+    }
+  },
+  "totals": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "sample_pdf": {
+    "path": "samples/approval_record_sample.pdf",
+    "size_bytes": 5124,
+    "sha256": "6f1c08f0e1e95f3a58f39c38958b2a4e3d3a936ce44c4348c9194d5ef1d867d4"
+  }
+}

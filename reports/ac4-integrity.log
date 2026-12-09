@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'schemathesis': '4.35.0', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt-5\delivery\work\2431\repo
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 7 items
+
+tests/test_ac4_integrity.py::test_ac4_untampered_download_200_expires_300 PASSED [ 14%]
+tests/test_ac4_integrity.py::test_ac4_tamper_one_byte_500_and_one_alert_and_zero_presign PASSED [ 28%]
+tests/test_ac4_integrity.py::test_ac4_tamper_three_requests_three_alerts PASSED [ 42%]
+tests/test_ac4_integrity.py::test_ac4_object_missing_502_and_alert PASSED [ 57%]
+tests/test_ac4_integrity.py::test_ac4_no_permission_404_and_zero_object_reads PASSED [ 71%]
+tests/test_ac4_integrity.py::test_ac4_superseded_still_downloadable_by_owner PASSED [ 85%]
+tests/test_ac4_integrity.py::test_ac4_supervisor_and_venue_manager_can_access PASSED [100%]
+
+============================== 7 passed in 1.50s ==============================
+
+# ---- machine-readable measured cases (this run) ----
+{"case": "untampered_download", "tampered": false, "http": 200, "code": "OK", "alerts": 0, "presign": 1, "gets": 1}
+{"case": "tamper_one_byte", "tampered": true, "http": 500, "code": "ATTACHMENT_INTEGRITY_FAILED", "alerts": 1, "presign": 0, "gets": 1}
+{"case": "tamper_three_requests", "tampered": true, "http": 500, "code": "ATTACHMENT_INTEGRITY_FAILED", "alerts": 3, "presign": 0, "gets": 3}
+{"case": "object_missing", "tampered": false, "http": 502, "code": "ATTACHMENT_OBJECT_MISSING", "alerts": 1, "presign": 0, "gets": 1}
+{"case": "no_permission", "http": 404, "code": "CONTRACT_NOT_FOUND", "gets_delta": 0, "presign": 0}

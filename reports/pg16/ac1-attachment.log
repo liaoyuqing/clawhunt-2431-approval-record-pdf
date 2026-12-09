@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'schemathesis': '4.35.0', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt-5\delivery\work\2431\repo
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 6 items
+
+tests/test_ac1_attachment.py::test_ac1_exactly_one_internal_approval_record PASSED [ 16%]
+tests/test_ac1_attachment.py::test_ac1_rep_tier_also_generated_with_note PASSED [ 33%]
+tests/test_ac1_attachment.py::test_ac1_missing_chain_non_rep_is_422_and_zero_write PASSED [ 50%]
+tests/test_ac1_attachment.py::test_ac1_unknown_quote_version_is_404 PASSED [ 66%]
+tests/test_ac1_attachment.py::test_ac1_existing_contract_pdf_does_not_affect_count PASSED [ 83%]
+tests/test_ac1_attachment.py::test_ac1_internal_not_in_signing_package PASSED [100%]
+
+============================= 6 passed in 17.40s ==============================
+
+# ---- machine-readable measured cases (this run) ----
+{"case": "one_internal", "tier": "supervisor", "rows": 1, "version": 1, "visibility": "internal", "in_signing": false}
+{"case": "rep_tier", "tier": "rep", "rows": 1, "version": 1, "visibility": "internal", "note_present": true}
+{"case": "missing_chain_422", "tier": "supervisor", "rows": 0, "code": "APPROVAL_CHAIN_MISSING"}
+{"case": "unknown_quote_404", "code": "QUOTE_VERSION_NOT_FOUND", "http": 404}
+{"case": "contract_pdf_ignored", "rows": 1, "other_type_count": 1}
+{"case": "signing_excludes_internal", "in_signing": false, "in_internal": true}
